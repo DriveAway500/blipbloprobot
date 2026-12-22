@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlipBlopRobot ✿ security feeds, wallpapers & more for Discord</title>
+<meta name="description" content="BlipBlopRobot is a cute Discord bot: CVE and Exploit-DB feeds, news, Wallhaven wallpaper search, web search and an optional honeypot for your server.">
+<meta property="og:title" content="BlipBlopRobot ✿ security feeds, wallpapers & more for Discord">
+<meta property="og:description" content="BlipBlopRobot is a cute Discord bot: CVE and Exploit-DB feeds, news, Wallhaven wallpaper search, web search and an optional honeypot for your server.">
+<meta property="og:image" content="assets/mascot.png">
+<meta name="theme-color" content="#ff9ed8">
+<link rel="icon" href="assets/mascot.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="window">
+  <div class="titlebar"><span>♡ BlipBlopRobot.exe ♡</span><span class="btns" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" aria-current="page">★ Home</a>
+    <a href="wiki.html">✎ Wiki</a>
+    <a href="#" data-invite>✿ Invite</a>
+    <a href="#" data-support>☆ Support server</a>
+  </nav>
+  <div class="ribbon" aria-hidden="true"><span>✿ welcome to my little corner of the internet ✿ new: search wallpapers with <b>#$wallpapers find</b> ✿ add the bot to your server below ✿</span></div>
+  <main class="content">
+    <section class="hero">
+      <img class="mascot" src="assets/mascot.png" alt="A milk-carton cat flying through space with a rainbow trail" width="230" height="230">
+      <div>
+        <h1>Hi, I'm BlipBlopRobot! <span class="blink" aria-hidden="true">✿</span></h1>
+        <p class="tagline">A tiny Discord bot that brings <b>security news</b>, <b>pretty wallpapers</b> and <b>quick searches</b> to your server. ٩(◕‿◕｡)۶</p>
+        <a class="btn" href="#" data-invite>♡ Add to Discord</a>
+        <a class="btn alt" href="wiki.html">✎ Read the wiki</a>
+        <p><small>Free to use. Nothing is posted in your server until an admin turns it on.</small></p>
+      </div>
+    </section>
+
+    <div class="rainbow" role="presentation"></div>
+
+    <section>
+      <h2>What can I do?</h2>
+      <div class="grid">
+        <div class="card"><h3>🛡 CVE &amp; KEV feeds</h3><p>Look up vulnerabilities, CVSS scores and CISA KEV status, or get new ones posted in a channel (with a thread for each!).</p></div>
+        <div class="card"><h3>💥 Exploit-DB links</h3><p>Search Exploit-DB entries and see which CVEs they relate to. Metadata and links only, never exploit code.</p></div>
+        <div class="card"><h3>📰 News</h3><p>Linux and general tech news from RSS sources, searchable any time. Admins can add their own feeds.</p></div>
+        <div class="card"><h3>🖼 Wallpapers</h3><p>Anyone can search Wallhaven with <code>#$wallpapers find</code> and flip through results with buttons. Safe-for-work only.</p></div>
+        <div class="card"><h3>🔎 Quick search</h3><p>DuckDuckGo answers and Wikipedia summaries without leaving Discord. Try <code>#$wiki</code>!</p></div>
+        <div class="card"><h3>🍯 Honeypot</h3><p>An optional trap channel that bans spam bots the moment they post in it. Staff are always safe.</p></div>
+      </div>
+    </section>
+
+    <div class="rainbow" role="presentation"></div>
+
+    <section id="start">
+      <h2>Getting started</h2>
+      <ol class="steps">
+        <li><a href="#" data-invite>Invite me</a> to your server (you need the <b>Manage Server</b> permission).</li>
+        <li>Say <code>#$help</code> in any channel to see what I can do. My prefix is <code>#$</code>.</li>
+        <li>Admins: pick what to receive with <code>#$feeds list</code> and <code>#$feeds enable cve #security</code>.</li>
+        <li>Want wallpapers? <code>#$wallpapers find forest 3</code> works right away, no setup.</li>
+      </ol>
+      <div class="note">♡ Tip: I need <b>View Channel</b>, <b>Send Messages</b> and <b>Embed Links</b> in a channel to talk there. If I'm quiet, check the channel permissions first!</div>
+      <p>Need help or want to say hi? Come to the <a href="#" data-support>support server</a>. Full command list: <a href="wiki.html">wiki</a>.</p>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="buttons88" aria-hidden="true"><span class="b88">BEST VIEWED<br>ANYWHERE</span><span class="b88 p">MADE WITH<br>♡ &amp; RUST</span><span class="b88">100% CUTE<br>GUARANTEED</span></div>
+  <p>© <span data-year>2026</span> BlipBlopRobot · a fan-made little corner of the web ✿<br>
+  Not affiliated with Discord. Discord is a trademark of its owner.</p>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
