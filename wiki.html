@@ -36,6 +36,7 @@
         <li><a href="#search">Web search</a></li>
         <li><a href="#wallpapers">Wallpapers</a></li>
         <li><a href="#feeds">Feeds (admins)</a></li>
+        <li><a href="#request-feed">Request a feed</a></li>
         <li><a href="#honeypot">Honeypot (admins)</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
@@ -96,10 +97,30 @@
       <section id="feeds">
         <h2>Feeds <span class="badge admin">admins</span></h2>
         <p>Choose which notifications your server receives. <b>Nothing is enabled automatically</b>, and turning a feed on never posts old content: you only get what is new from that moment.</p>
-<div class="scroll"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>#$feeds list</code></td><td>All feeds and whether they're on in this server.</td></tr><tr><td><code>#$feeds status [feed]</code></td><td>Details, queue and last delivery.</td></tr><tr><td><code>#$feeds enable &lt;feed&gt; [#channel]</code></td><td>Turns a feed on, optionally choosing the channel at the same time.</td></tr><tr><td><code>#$feeds disable | pause | resume &lt;feed&gt;</code></td><td>Turns a feed off, or pauses and resumes it.</td></tr><tr><td><code>#$feeds channel &lt;feed&gt; &lt;#channel&gt;</code></td><td>Changes where a feed posts. I check that I can actually post there.</td></tr><tr><td><code>#$feeds interval &lt;feed&gt; &lt;minutes&gt;</code></td><td>How often the feed delivers.</td></tr><tr><td><code>#$feeds batch &lt;feed&gt; &lt;size&gt;</code></td><td>How many items per delivery.</td></tr><tr><td><code>#$feeds filter &lt;feed&gt; [show|reset|&lt;name&gt; &lt;value&gt;]</code></td><td>Filters, e.g. <code>#$feeds filter cve min_cvss 7.5</code> for serious CVEs only.</td></tr><tr><td><code>#$feeds option &lt;feed&gt; &lt;name&gt; &lt;value&gt;</code></td><td>Feed options, e.g. <code>#$feeds option exploitdb mode forum</code> (<code>auto</code>, <code>forum</code> or <code>message</code>).</td></tr><tr><td><code>#$feeds source list | add | remove | enable | disable | info</code></td><td>Manage your own RSS sources (https links only), e.g. <code>#$feeds source add linux_news https://lwn.net/headlines/rss</code>.</td></tr><tr><td><code>#$feeds failures [feed]</code></td><td>Shows deliveries that failed.</td></tr><tr><td><code>#$feeds retry &lt;feed&gt;</code></td><td>Tries failed deliveries again.</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>#$feeds list</code></td><td>All feeds and whether they're on in this server.</td></tr><tr><td><code>#$feeds status [feed]</code></td><td>Details, queue and last delivery.</td></tr><tr><td><code>#$feeds enable &lt;feed&gt; [#channel]</code></td><td>Turns a feed on, optionally choosing the channel at the same time.</td></tr><tr><td><code>#$feeds disable | pause | resume &lt;feed&gt;</code></td><td>Turns a feed off, or pauses and resumes it.</td></tr><tr><td><code>#$feeds channel &lt;feed&gt; &lt;#channel&gt;</code></td><td>Changes where a feed posts. I check that I can actually post there.</td></tr><tr><td><code>#$feeds interval &lt;feed&gt; &lt;minutes&gt;</code></td><td>How often the feed delivers.</td></tr><tr><td><code>#$feeds batch &lt;feed&gt; &lt;size&gt;</code></td><td>How many items per delivery.</td></tr><tr><td><code>#$feeds filter &lt;feed&gt; [show|reset|&lt;name&gt; &lt;value&gt;]</code></td><td>Filters, e.g. <code>#$feeds filter cve min_cvss 7.5</code> for serious CVEs only.</td></tr><tr><td><code>#$feeds option &lt;feed&gt; &lt;name&gt; &lt;value&gt;</code></td><td>Feed options, e.g. <code>#$feeds option exploitdb mode forum</code> (<code>auto</code>, <code>forum</code> or <code>message</code>).</td></tr><tr><td><code>#$feeds source list | enable | disable | info</code></td><td>The RSS sources your server receives. Shared sources (see below) cannot be removed, only switched off for your server, e.g. <code>#$feeds source disable https://example.org/feed</code>.</td></tr><tr><td><code>#$feeds failures [feed]</code></td><td>Shows deliveries that failed.</td></tr><tr><td><code>#$feeds retry &lt;feed&gt;</code></td><td>Tries failed deliveries again.</td></tr></tbody></table></div>
         <p><b>Available feeds:</b> <code>cve</code>, <code>kev</code>, <code>exploitdb</code>, <code>linux_news</code>, <code>general_news</code>, <code>language_news</code> and <code>wallhaven</code>.</p>
         <p>The <code>cve</code> and <code>kev</code> feeds open a thread under each post so people can discuss it. When Discord's limit on open threads is reached, I tidy up by archiving the oldest ones I created. Nothing gets deleted, and writing in an archived thread reopens it.</p>
         <p>For a channel I need <b>View Channel</b>, <b>Send Messages</b> and <b>Embed Links</b> (plus <b>Create Public Threads</b> for CVE/KEV threads).</p>
+      </section>
+
+      <section id="request-feed">
+        <h2>Request a feed <span class="badge all">everyone</span></h2>
+        <p><b>Anyone</b> can suggest RSS feeds, and if the bot owners approve it, it is added <b>for every server</b>.</p>
+        <div class="scroll"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+          <tr><td><code>#$feeds source request &lt;name&gt; &lt;url&gt; &lt;reason&gt;</code></td><td>Asks for a new feed. <code>&lt;name&gt;</code> is the news category it belongs to: <code>linux_news</code>, <code>general_news</code> or <code>language_news</code>. Example: <code>#$feeds source request linux_news https://lwn.net/headlines/rss Great daily kernel and open-source news</code></td></tr>
+        </tbody></table></div>
+        <h3>How it works</h3>
+        <ul>
+          <li>The link must be an <b>https address</b> of an RSS or Atom feed.</li>
+          <li>The reason needs 10 to 300 characters: tell the owners why the feed is useful.</li>
+          <li>Your Discord account has to be at least <b>7 days old</b>, and a single server can have at most 5 open requests at a time.</li>
+          <li><b>One open request per person.</b> You cannot edit or cancel it, and you cannot send another one until a bot owner has reviewed it.</li>
+          <li>Only the bot owners can see the requests and approve or reject them. When it is decided, I try to send you a direct message with the result (a rejection includes the reason).</li>
+          <li>An <b>approved</b> feed becomes a shared source: every server that has that category enabled (<code>#$feeds enable linux_news #channel</code>) receives it. The bot downloads it only once, and its older articles are not posted, only new ones.</li>
+          <li>A server can switch a shared feed off for itself with <code>#$feeds source disable &lt;url&gt;</code> and back on with <code>enable</code>.</li>
+          <li>Bot owners can take an approved feed away again if it starts posting something unwanted.</li>
+          <li>Feeds that a server added before this change keep working for that server.</li>
+        </ul>
       </section>
 
       <section id="honeypot">
@@ -117,6 +138,10 @@
         <p>Those commands are for server admins. Ask someone with the Administrator permission, or the server owner.</p>
         <h3>The wallpaper buttons stopped working</h3>
         <p>Buttons expire after a couple of idle minutes, and only the person who searched can press them. Run the search again.</p>
+        <h3>How do I get a news feed added?</h3>
+        <p>Send a request with <code>#$feeds source request</code> (see <a href="#request-feed">Request a feed</a>). If a bot owner approves it, every server gets it.</p>
+        <h3>I sent a request. Can I change or cancel it?</h3>
+        <p>No. Each person has one open request, and it stays as it is until a bot owner approves or rejects it. After that you can send a new one.</p>
         <h3>Does the bot post exploit code?</h3>
         <p>No. Only metadata and links to exploit-db.com.</p>
         <h3>Are the wallpapers safe for work?</h3>
