@@ -43,8 +43,9 @@ Everything decorative lives in the bottom of `assets/style.css` (section "SUGAR 
 
 ## Performance notes
 
-- Local scripts use `defer`, so HTML rendering is not blocked while they load; `config.js` still runs before `site.js`.
-- The heading and closing-block glitter use compositor-friendly `transform` animations instead of repainting animated background layers; the button shine animates `transform` instead of `left`.
-- Floating decorations are not created on narrow screens (where they are hidden anyway), and the existing `prefers-reduced-motion` behavior is preserved.
-- The mascot keeps explicit dimensions and uses asynchronous image decoding; it remains eager-loaded because it is the main above-the-fold image.
-- The site remains plain HTML, CSS and JavaScript. No build step, framework, runtime or server-side feature was added.
+All decorative animations move with `transform`/`opacity`/`filter` (GPU) instead of repainting backgrounds:
+- rainbows are a tile drawn twice as wide as its box and slid with `transform`;
+- glitter is a pseudo-element drifting behind the heading text;
+- the rainbow words cycle colour with `filter: hue-rotate`.
+
+Avoid animating `background-position`, `visibility` or `clip-path` on big elements: it makes the browser repaint them every frame.

@@ -14,8 +14,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka:wght@500;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
- <script src="assets/config.js" defer></script>
-<script src="assets/site.js" defer></script>
 </head>
 <body>
 <div class="window">
@@ -44,42 +42,42 @@
     </aside>
     <article>
       <section id="basics">
-        <h2><span class="glitter-layer" aria-hidden="true"></span>The basics</h2>
+        <h2>The basics</h2>
         <p>My prefix is <code>#$</code>, so a command looks like <code>#$ping</code>. Words in <code>&lt;angle brackets&gt;</code> are required, words in <code>[square brackets]</code> are optional.</p>
         <p>Commands come in two flavours: <span class="badge all">everyone</span> works for every member, and <span class="badge admin">admins</span> needs the <b>Administrator</b> permission (or being the server owner).</p>
         <div class="note">A few extra commands exist only in the support server and are not covered here. Slow commands show “typing…” while I work, and if you press buttons or use commands too fast I will ask you to slow down for a moment.</div>
       </section>
 
       <section id="general">
-        <h2><span class="glitter-layer" aria-hidden="true"></span>General <span class="badge all">everyone</span></h2>
+        <h2>General <span class="badge all">everyone</span></h2>
 <div class="scroll"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>#$help [topic]</code></td><td>Shows the command list, or help for one topic (<code>general</code>, <code>cve</code>, <code>exploit</code>, <code>news</code>, <code>search</code>, <code>feeds</code>, <code>wallpapers</code>, <code>honeypot</code>).</td></tr><tr><td><code>#$ping</code></td><td>Checks that I'm awake and connected.</td></tr><tr><td><code>#$support</code></td><td>Sends the invite to the support server.</td></tr></tbody></table></div>
       </section>
 
       <section id="cve">
-        <h2><span class="glitter-layer" aria-hidden="true"></span>CVE &amp; KEV <span class="badge all">everyone</span></h2>
+        <h2>CVE &amp; KEV <span class="badge all">everyone</span></h2>
         <p>Look up vulnerabilities from the NVD, with CISA KEV status and linked Exploit-DB entries.</p>
 <div class="scroll"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>#$cve info CVE-2026-12345</code></td><td>Details, CVSS score, whether it's in the CISA KEV catalogue and linked exploits.</td></tr><tr><td><code>#$cve search &lt;text&gt;</code></td><td>Searches descriptions, IDs and vendors.</td></tr><tr><td><code>#$cve recent</code></td><td>The latest stored CVEs.</td></tr><tr><td><code>#$cve kev</code></td><td>The latest additions to CISA's Known Exploited Vulnerabilities list.</td></tr><tr><td><code>#$cve exploits CVE-2026-12345</code></td><td>Exploit-DB entries that mention that CVE.</td></tr><tr><td><code>#$cve vendor microsoft</code></td><td>CVEs that affect a vendor.</td></tr></tbody></table></div>
       </section>
 
       <section id="exploit">
-        <h2><span class="glitter-layer" aria-hidden="true"></span>Exploit-DB <span class="badge all">everyone</span></h2>
+        <h2>Exploit-DB <span class="badge all">everyone</span></h2>
         <p>I only index <b>metadata</b> and link to exploit-db.com. I never fetch, run or post exploit code.</p>
 <div class="scroll"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>#$exploit search &lt;text&gt;</code></td><td>Searches Exploit-DB entries.</td></tr><tr><td><code>#$exploit info &lt;id&gt;</code></td><td>Entry details and a link.</td></tr><tr><td><code>#$exploit cve CVE-2026-12345</code></td><td>Entries linked to a CVE.</td></tr><tr><td><code>#$exploit stats</code></td><td>Statistics about the catalogue.</td></tr></tbody></table></div>
       </section>
 
       <section id="news">
-        <h2><span class="glitter-layer" aria-hidden="true"></span>News <span class="badge all">everyone</span></h2>
+        <h2>News <span class="badge all">everyone</span></h2>
 <div class="scroll"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>#$news search &lt;text&gt;</code></td><td>Searches stored news.</td></tr><tr><td><code>#$news recent</code></td><td>The latest stored news.</td></tr></tbody></table></div>
       </section>
 
       <section id="search">
-        <h2><span class="glitter-layer" aria-hidden="true"></span>Web search <span class="badge all">everyone</span></h2>
+        <h2>Web search <span class="badge all">everyone</span></h2>
 <div class="scroll"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>#$search &lt;query&gt;</code></td><td>Best available answer (DuckDuckGo first, then Wikipedia).</td></tr><tr><td><code>#$ddg &lt;query&gt;</code></td><td>DuckDuckGo instant answers: abstracts, definitions and related topics. It is not a full results page.</td></tr><tr><td><code>#$wiki [lang=pt] &lt;query&gt;</code></td><td>A Wikipedia summary plus other matching articles. Add <code>lang=</code> and a language code to pick the wiki language.</td></tr></tbody></table></div>
         <p>Each person can run one search every few seconds.</p>
       </section>
 
       <section id="wallpapers">
-        <h2><span class="glitter-layer" aria-hidden="true"></span>Wallpapers</h2>
+        <h2>Wallpapers</h2>
         <h3>Search for images <span class="badge all">everyone</span></h3>
         <p><code>#$wallpapers find &lt;theme&gt; [1-5] [general|anime|people|all]</code></p>
         <ul>
@@ -96,7 +94,7 @@
       </section>
 
       <section id="feeds">
-        <h2><span class="glitter-layer" aria-hidden="true"></span>Feeds <span class="badge admin">admins</span></h2>
+        <h2>Feeds <span class="badge admin">admins</span></h2>
         <p>Choose which notifications your server receives. <b>Nothing is enabled automatically</b>, and turning a feed on never posts old content: you only get what is new from that moment.</p>
 <div class="scroll"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>#$feeds list</code></td><td>All feeds and whether they're on in this server.</td></tr><tr><td><code>#$feeds status [feed]</code></td><td>Details, queue and last delivery.</td></tr><tr><td><code>#$feeds enable &lt;feed&gt; [#channel]</code></td><td>Turns a feed on, optionally choosing the channel at the same time.</td></tr><tr><td><code>#$feeds disable | pause | resume &lt;feed&gt;</code></td><td>Turns a feed off, or pauses and resumes it.</td></tr><tr><td><code>#$feeds channel &lt;feed&gt; &lt;#channel&gt;</code></td><td>Changes where a feed posts. I check that I can actually post there.</td></tr><tr><td><code>#$feeds interval &lt;feed&gt; &lt;minutes&gt;</code></td><td>How often the feed delivers.</td></tr><tr><td><code>#$feeds batch &lt;feed&gt; &lt;size&gt;</code></td><td>How many items per delivery.</td></tr><tr><td><code>#$feeds filter &lt;feed&gt; [show|reset|&lt;name&gt; &lt;value&gt;]</code></td><td>Filters, e.g. <code>#$feeds filter cve min_cvss 7.5</code> for serious CVEs only.</td></tr><tr><td><code>#$feeds option &lt;feed&gt; &lt;name&gt; &lt;value&gt;</code></td><td>Feed options, e.g. <code>#$feeds option exploitdb mode forum</code> (<code>auto</code>, <code>forum</code> or <code>message</code>).</td></tr><tr><td><code>#$feeds source list | add | remove | enable | disable | info</code></td><td>Manage your own RSS sources (https links only), e.g. <code>#$feeds source add linux_news https://lwn.net/headlines/rss</code>.</td></tr><tr><td><code>#$feeds failures [feed]</code></td><td>Shows deliveries that failed.</td></tr><tr><td><code>#$feeds retry &lt;feed&gt;</code></td><td>Tries failed deliveries again.</td></tr></tbody></table></div>
         <p><b>Available feeds:</b> <code>cve</code>, <code>kev</code>, <code>exploitdb</code>, <code>linux_news</code>, <code>general_news</code>, <code>language_news</code> and <code>wallhaven</code>.</p>
@@ -105,14 +103,14 @@
       </section>
 
       <section id="honeypot">
-        <h2><span class="glitter-layer" aria-hidden="true"></span>Honeypot <span class="badge admin">admins</span></h2>
+        <h2>Honeypot <span class="badge admin">admins</span></h2>
         <p>A honeypot is a channel nobody should write in. <b>Whoever posts there is banned</b> and their recent messages are deleted, which stops most spam bots instantly. It is off until you enable it, and I need the <b>Ban Members</b> permission.</p>
 <div class="scroll"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>#$honeypot status</code></td><td>Current settings.</td></tr><tr><td><code>#$honeypot channel &lt;#channel&gt;</code></td><td>Picks the trap channel (not your rules or updates channel).</td></tr><tr><td><code>#$honeypot enable / disable</code></td><td>Turns it on or off.</td></tr><tr><td><code>#$honeypot notice &lt;#channel|off&gt;</code></td><td>Where ban notices are posted.</td></tr><tr><td><code>#$honeypot history &lt;0-168&gt;</code></td><td>How many hours of the banned member's messages to delete.</td></tr><tr><td><code>#$honeypot exempt list | add &lt;@role&gt; | remove &lt;@role&gt;</code></td><td>Roles that are never banned.</td></tr></tbody></table></div>
         <div class="note"><b>Safety net:</b> the server owner, staff (Administrator, Manage Server, Manage Messages, Ban/Kick/Timeout Members), exempt roles and anyone above my role can never be banned. If more than 5 members get banned within 10 minutes, the honeypot switches itself off in case the wrong channel was chosen.</div>
       </section>
 
       <section id="faq">
-        <h2><span class="glitter-layer" aria-hidden="true"></span>FAQ</h2>
+        <h2>FAQ</h2>
         <h3>I typed a command and nothing happened</h3>
         <p>Check the prefix (<code>#$</code>), and make sure I can see and write in that channel. For feeds, also check <b>Embed Links</b>.</p>
         <h3>Why can't I use <code>#$feeds</code>?</h3>
@@ -137,5 +135,7 @@
   <p>© <span data-year>2026</span> BlipBlopRobot · a fan-made little corner of the web ✿<br>
   Not affiliated with Discord. Discord is a trademark of its owner.</p>
 </footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>

@@ -45,25 +45,31 @@
   });
 
   // hearts, stars, flowers and butterflies drifting up the margins
-  var narrowScreen = window.matchMedia && window.matchMedia("(max-width: 720px)").matches;
-  if (reduced || narrowScreen) return;
-  var box = document.createElement("div");
-  box.className = "floaters";
-  box.setAttribute("aria-hidden", "true");
-  var bits = ["♡", "✦", "✿", "🦋", "✧", "❀", "♡", "🦋"];
-  var colors = ["#ff69b4", "#ffb300", "#3fc7a0", "#4aa8ff", "#8a6ee0", "#ff7aa8"];
-  for (var i = 0; i < 16; i++) {
-    var el = document.createElement("i");
-    el.textContent = bits[i % bits.length];
-    // keep them in the left/right margins (the window sits in the middle)
-    var side = i % 2 ? Math.random() * 7 : 93 - Math.random() * 7;
-    el.style.left = side + "%";
-    el.style.fontSize = 16 + Math.random() * 18 + "px";
-    el.style.color = colors[i % colors.length];
-    el.style.animationDuration = 16 + Math.random() * 16 + "s";
-    el.style.animationDelay = -Math.random() * 28 + "s";
-    el.style.setProperty("--sway", (Math.random() * 60 - 30) + "px");
-    box.appendChild(el);
+  var weak = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  if (!reduced) {
+    var box = document.createElement("div");
+    box.className = "floaters";
+    box.setAttribute("aria-hidden", "true");
+    var bits = ["♡", "✦", "✿", "🦋", "✧", "❀", "♡", "🦋"];
+    var colors = ["#ff69b4", "#ffb300", "#3fc7a0", "#4aa8ff", "#8a6ee0", "#ff7aa8"];
+    var total = weak ? 6 : 10;
+    for (var i = 0; i < total; i++) {
+      var el = document.createElement("i");
+      el.textContent = bits[i % bits.length];
+      // keep them in the left/right margins (the window sits in the middle)
+      var side = i % 2 ? Math.random() * 7 : 93 - Math.random() * 7;
+      el.style.left = side + "%";
+      el.style.fontSize = 16 + Math.random() * 18 + "px";
+      el.style.color = colors[i % colors.length];
+      el.style.animationDuration = 18 + Math.random() * 16 + "s";
+      el.style.animationDelay = -Math.random() * 28 + "s";
+      el.style.setProperty("--sway", (Math.random() * 60 - 30) + "px");
+      box.appendChild(el);
+    }
+    document.body.insertBefore(box, document.body.firstChild);
+    // nothing drifts while the tab is in the background
+    document.addEventListener("visibilitychange", function () {
+      box.style.display = document.hidden ? "none" : "";
+    });
   }
-  document.body.insertBefore(box, document.body.firstChild);
 })();
