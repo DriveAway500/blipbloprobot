@@ -227,3 +227,140 @@ footer .buttons88 { display: flex; flex-wrap: wrap; gap: 6px; justify-content: c
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .ribbon span { padding-left: 0; }
 }
+
+
+/* =====================================================================
+   ✧ SUGAR RUSH ✧  — extra glitter, kept away from text, commands and nav
+   ===================================================================== */
+:root {
+  --rainbow-loop: linear-gradient(90deg, #ff69b4, #ffdf70, #7df5cb, #75caff, #c69aff, #ff69b4, #ffdf70, #7df5cb, #75caff, #c69aff, #ff69b4);
+  --star-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 2l3.4 7.6 8.3.8-6.3 5.5 1.9 8.1L14 19.6 6.7 24l1.9-8.1L2.3 10.4l8.3-.8z' fill='%23ff9ed8' stroke='%231b2a6b' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 14 14, auto;
+  --glitter-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='6' cy='8' r='1.6'/%3E%3Ccircle cx='29' cy='5' r='1.1'/%3E%3Ccircle cx='18' cy='22' r='1.8'/%3E%3Ccircle cx='35' cy='31' r='1.3'/%3E%3Ccircle cx='9' cy='34' r='1'/%3E%3C/g%3E%3C/svg%3E");
+  --glitter-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52'%3E%3Cg fill='%23fff7a8'%3E%3Cpath d='M12 6l1.2 3 3 1.2-3 1.2L12 14.4l-1.2-3-3-1.2 3-1.2z'/%3E%3Cpath d='M40 30l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z'/%3E%3Ccircle cx='28' cy='12' r='1.2'/%3E%3Ccircle cx='8' cy='40' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* custom star cursor (can be switched off in the footer) */
+html.star-cursor, html.star-cursor body, html.star-cursor a, html.star-cursor button { cursor: var(--star-cursor); }
+
+/* 1. rainbow that never stops: viewport edge ... */
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto 0; height: 7px; z-index: 50;
+  background: var(--rainbow-loop); background-size: 300% 100%;
+  animation: rainbow 7s linear infinite;
+  border-bottom: 2px solid var(--navy);
+}
+/* ... and around the window */
+.window {
+  position: relative; z-index: 1;
+  border: 6px solid transparent;
+  outline: 3px solid var(--navy);
+  background: linear-gradient(#fff, #fff) padding-box, var(--rainbow-loop) border-box;
+  background-size: 100% 100%, 300% 100%;
+  animation: rainbow 8s linear infinite;
+}
+.window > * { background-clip: padding-box; }
+@keyframes rainbow { from { background-position: 0 50%, 0 50%; } to { background-position: 0 50%, 300% 50%; } }
+.window .content, .window .wiki, .window .ribbon, .window .nav { animation: none; }
+
+.rainbow { background: var(--rainbow-loop); background-size: 300% 100%; animation: rainbow-one 6s linear infinite; }
+@keyframes rainbow-one { to { background-position: 300% 50%; } }
+
+/* 4. glitter behind headings */
+.window h2 {
+  display: inline-block;
+  padding: 2px 16px 2px 10px;
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+  background:
+    var(--glitter-b) 0 0 / 52px 52px,
+    var(--glitter-a) 0 0 / 40px 40px,
+    linear-gradient(100deg, #ffc2e6, #e3d3ff 55%, #cdeeff);
+  animation: glitter 2.4s steps(6) infinite;
+  box-shadow: 3px 3px 0 rgba(27, 42, 107, .3);
+}
+@keyframes glitter {
+  to { background-position: 52px 26px, -40px 20px, 0 0; }
+}
+
+/* 5. shine sweep on big buttons */
+.btn { position: relative; overflow: hidden; }
+.btn::after, .b88::after {
+  content: ""; position: absolute; top: -60%; left: -80%; width: 40%; height: 220%;
+  background: rgba(255, 255, 255, .75); transform: rotate(25deg);
+  transition: left .55s; pointer-events: none;
+}
+.btn:hover::after, .b88:hover::after { left: 140%; }
+.b88 { position: relative; overflow: hidden; }
+
+/* 2. twinkling stars + seal around the mascot */
+.mascot-wrap { position: relative; width: 100%; max-width: 250px; justify-self: center; padding: 10px; }
+.mascot-wrap .mascot { display: block; margin: 0 auto; }
+.tw { position: absolute; color: var(--navy); font-size: 1.5rem; line-height: 1; pointer-events: none; text-shadow: 0 0 6px #fff, 0 0 12px var(--pink); animation: twinkle 1.8s ease-in-out infinite; }
+.tw:nth-of-type(1) { top: 2%; left: 6%; color: #ff69b4; }
+.tw:nth-of-type(2) { top: 14%; right: 2%; animation-delay: .4s; color: #ffb300; font-size: 1.1rem; }
+.tw:nth-of-type(3) { bottom: 6%; left: 0; animation-delay: .9s; color: #3fc7a0; font-size: 1.2rem; }
+.tw:nth-of-type(4) { bottom: 14%; right: 4%; animation-delay: 1.3s; color: #8a6ee0; }
+.tw:nth-of-type(5) { top: -2%; left: 46%; animation-delay: .7s; color: #4aa8ff; font-size: 1.05rem; }
+.tw:nth-of-type(6) { bottom: -2%; left: 52%; animation-delay: 1.1s; color: #ff69b4; font-size: 1.15rem; }
+@keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.6) rotate(0); } 50% { opacity: 1; transform: scale(1.25) rotate(25deg); } }
+
+.seal {
+  position: absolute; z-index: 2; right: -6px; top: 4px;
+  display: grid; place-items: center; width: 78px; height: 78px;
+  font: 700 .78rem/1.05 "Fredoka", "Comic Sans MS", sans-serif; text-align: center; color: var(--navy);
+  background: linear-gradient(135deg, #fff3a8, #ffb3df);
+  clip-path: polygon(50% 0, 61% 12%, 76% 6%, 80% 21%, 95% 25%, 89% 40%, 100% 50%, 89% 60%, 95% 75%, 80% 79%, 76% 94%, 61% 88%, 50% 100%, 39% 88%, 24% 94%, 20% 79%, 5% 75%, 11% 60%, 0 50%, 11% 40%, 5% 25%, 20% 21%, 24% 6%, 39% 12%);
+  animation: spin 14s linear infinite;
+}
+.seal span { transform: rotate(-12deg); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 6. second ribbon + 7. floating margin decorations */
+.ribbon.pink { background: linear-gradient(90deg, #ffd3ee, #e9ddff, #d5f4ff); border-top: 3px solid var(--navy); border-bottom: 0; }
+.ribbon.pink span { color: var(--navy); animation-duration: 34s; animation-direction: reverse; }
+.floaters { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.floaters i {
+  position: absolute; bottom: -40px; font-style: normal; opacity: 0;
+  animation: float-up linear infinite;
+  text-shadow: 0 0 6px #fff;
+}
+@keyframes float-up {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  10% { opacity: .9; }
+  50% { transform: translate(var(--sway), -55vh) rotate(20deg); }
+  90% { opacity: .9; }
+  100% { transform: translate(calc(var(--sway) * -1), -112vh) rotate(-20deg); opacity: 0; }
+}
+
+/* 3 + 8. closing block */
+.too-much {
+  margin: 8px 0 4px; padding: 16px 14px; text-align: center;
+  border: 3px solid var(--navy); border-radius: 18px;
+  background: var(--glitter-b) 0 0 / 52px 52px, var(--glitter-a) 0 0 / 40px 40px, linear-gradient(120deg, #ffc2e6, #e3d3ff, #c7f0ff, #d9ffe9);
+  animation: glitter 2.4s steps(6) infinite;
+  box-shadow: 4px 4px 0 rgba(27, 42, 107, .35);
+}
+.too-much p { margin: .2rem 0; }
+.too-much .big { font: 700 clamp(1.2rem, 4vw, 1.7rem) "Fredoka", "Comic Sans MS", sans-serif; color: var(--navy); }
+.too-much .words { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; margin-top: 6px; }
+.too-much .words b {
+  font: 700 clamp(1.3rem, 5vw, 2.1rem) "Fredoka", "Comic Sans MS", sans-serif; letter-spacing: .06em;
+  color: transparent; -webkit-text-stroke: 1px var(--navy);
+  background: var(--rainbow-loop); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text;
+  animation: rainbow-one 5s linear infinite;
+}
+.toggle {
+  margin: 4px 0 8px; padding: 2px 12px; font: 700 .85rem "Comic Neue", "Comic Sans MS", sans-serif;
+  color: var(--navy); background: #fff; border: 2px solid var(--navy); border-radius: 999px; box-shadow: 2px 2px 0 var(--lav); cursor: pointer;
+}
+.toggle:hover { background: var(--sun); }
+
+@media (max-width: 720px) {
+  .floaters { display: none; }
+  .seal { width: 64px; height: 64px; font-size: .68rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floaters { display: none; }
+  .btn::after, .b88::after { display: none; }
+  .tw { opacity: .8; }
+}
