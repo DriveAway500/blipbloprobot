@@ -40,3 +40,11 @@ Everything decorative lives in the bottom of `assets/style.css` (section "SUGAR 
 - Floating hearts/butterflies: change the `16` in the loop in `site.js` (or remove that block).
 - Star cursor: visitors can switch it off in the footer (remembered in their browser).
 - All animations stop for visitors who ask their system for reduced motion.
+
+## Performance notes
+
+- Local scripts use `defer`, so HTML rendering is not blocked while they load; `config.js` still runs before `site.js`.
+- The heading and closing-block glitter use compositor-friendly `transform` animations instead of repainting animated background layers; the button shine animates `transform` instead of `left`.
+- Floating decorations are not created on narrow screens (where they are hidden anyway), and the existing `prefers-reduced-motion` behavior is preserved.
+- The mascot keeps explicit dimensions and uses asynchronous image decoding; it remains eager-loaded because it is the main above-the-fold image.
+- The site remains plain HTML, CSS and JavaScript. No build step, framework, runtime or server-side feature was added.

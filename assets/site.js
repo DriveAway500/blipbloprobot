@@ -45,7 +45,8 @@
   });
 
   // hearts, stars, flowers and butterflies drifting up the margins
-  if (reduced) return;
+  var narrowScreen = window.matchMedia && window.matchMedia("(max-width: 720px)").matches;
+  if (reduced || narrowScreen) return;
   var box = document.createElement("div");
   box.className = "floaters";
   box.setAttribute("aria-hidden", "true");

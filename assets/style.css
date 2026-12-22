@@ -267,29 +267,55 @@ body::before {
 
 /* 4. glitter behind headings */
 .window h2 {
+  position: relative;
+  isolation: isolate;
   display: inline-block;
   padding: 2px 16px 2px 10px;
   border: 2px solid var(--navy);
   border-radius: 12px;
-  background:
-    var(--glitter-b) 0 0 / 52px 52px,
-    var(--glitter-a) 0 0 / 40px 40px,
-    linear-gradient(100deg, #ffc2e6, #e3d3ff 55%, #cdeeff);
-  animation: glitter 2.4s steps(6) infinite;
+  background: linear-gradient(100deg, #ffc2e6, #e3d3ff 55%, #cdeeff);
   box-shadow: 3px 3px 0 rgba(27, 42, 107, .3);
 }
-@keyframes glitter {
-  to { background-position: 52px 26px, -40px 20px, 0 0; }
+
+/* Glitter textures are separate compositor-friendly layers. */
+.glitter-layer {
+  position: absolute;
+  z-index: -1;
+  inset: 2px;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
 }
+.glitter-layer::before,
+.glitter-layer::after {
+  content: "";
+  position: absolute;
+  inset: -26px 0;
+  background-repeat: repeat;
+  pointer-events: none;
+}
+.glitter-layer::before {
+  background-image: var(--glitter-b);
+  background-size: 52px 52px;
+  animation: glitter-b 2.4s steps(6) infinite;
+}
+.glitter-layer::after {
+  background-image: var(--glitter-a);
+  background-size: 40px 40px;
+  animation: glitter-a 2.4s steps(6) infinite;
+}
+@keyframes glitter-b { to { transform: translate3d(0, 26px, 0); } }
+@keyframes glitter-a { to { transform: translate3d(0, 20px, 0); } }
 
 /* 5. shine sweep on big buttons */
 .btn { position: relative; overflow: hidden; }
 .btn::after, .b88::after {
   content: ""; position: absolute; top: -60%; left: -80%; width: 40%; height: 220%;
-  background: rgba(255, 255, 255, .75); transform: rotate(25deg);
-  transition: left .55s; pointer-events: none;
+  background: rgba(255, 255, 255, .75);
+  transform: translate3d(0, 0, 0) rotate(25deg);
+  transition: transform .55s; pointer-events: none;
 }
-.btn:hover::after, .b88:hover::after { left: 140%; }
+.btn:hover::after, .b88:hover::after { transform: translate3d(550%, 0, 0) rotate(25deg); }
 .b88 { position: relative; overflow: hidden; }
 
 /* 2. twinkling stars + seal around the mascot */
@@ -318,7 +344,7 @@ body::before {
 /* 6. second ribbon + 7. floating margin decorations */
 .ribbon.pink { background: linear-gradient(90deg, #ffd3ee, #e9ddff, #d5f4ff); border-top: 3px solid var(--navy); border-bottom: 0; }
 .ribbon.pink span { color: var(--navy); animation-duration: 34s; animation-direction: reverse; }
-.floaters { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.floaters { position: fixed; inset: 0; z-index: 0; overflow: hidden; contain: strict; pointer-events: none; }
 .floaters i {
   position: absolute; bottom: -40px; font-style: normal; opacity: 0;
   animation: float-up linear infinite;
@@ -334,12 +360,14 @@ body::before {
 
 /* 3 + 8. closing block */
 .too-much {
+  position: relative;
+  isolation: isolate;
   margin: 8px 0 4px; padding: 16px 14px; text-align: center;
   border: 3px solid var(--navy); border-radius: 18px;
-  background: var(--glitter-b) 0 0 / 52px 52px, var(--glitter-a) 0 0 / 40px 40px, linear-gradient(120deg, #ffc2e6, #e3d3ff, #c7f0ff, #d9ffe9);
-  animation: glitter 2.4s steps(6) infinite;
+  background: linear-gradient(120deg, #ffc2e6, #e3d3ff, #c7f0ff, #d9ffe9);
   box-shadow: 4px 4px 0 rgba(27, 42, 107, .35);
 }
+.too-much .glitter-layer { inset: 0; }
 .too-much p { margin: .2rem 0; }
 .too-much .big { font: 700 clamp(1.2rem, 4vw, 1.7rem) "Fredoka", "Comic Sans MS", sans-serif; color: var(--navy); }
 .too-much .words { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; margin-top: 6px; }
